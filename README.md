@@ -82,6 +82,23 @@ The `prepare` script runs during dependency installation and configures Husky in
 | `pnpm exec tsc --noEmit`         | Check TypeScript without emitted JavaScript | Checks only; may write an ignored TypeScript cache |
 | `pnpm run prepare`               | Set up Husky for the local repository       | Updates local hook files and `core.hooksPath`      |
 
+## Local Domain & HTTPS
+
+To ensure cookies and authentication work properly with the backend, the development server runs over HTTPS on `dev.realtproperties.uk`.
+
+Before running `pnpm dev` for the first time, add the following entry to your system `hosts` file:
+
+```text
+127.0.0.1 dev.realtproperties.uk
+```
+
+- **Windows:** `C:\Windows\System32\drivers\etc\hosts` (open your editor as Administrator)
+- **macOS / Linux:** `/etc/hosts` (edit via `sudo nano /etc/hosts`)
+
+After saving the file, run `pnpm dev`, accept the local SSL certificate prompt when asked, and open `https://dev.realtproperties.uk:3000`.
+
+> **Note:** If you use a VPN (system-wide or browser extension), disable it before opening the local domain, as it may route traffic through an external server and block access to `dev.realtproperties.uk`.
+
 ## Project Architecture
 
 The project follows FSD principles adapted to Next.js App Router. The current structure is a scaffold; the new layers contain `.gitkeep` files rather than implemented slices.
