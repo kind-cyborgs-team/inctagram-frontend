@@ -95,7 +95,9 @@ Before running `pnpm dev` for the first time, add the following entry to your sy
 - **Windows:** `C:\Windows\System32\drivers\etc\hosts` (open your editor as Administrator)
 - **macOS / Linux:** `/etc/hosts` (edit via `sudo nano /etc/hosts`)
 
-After saving the file, run `pnpm dev`, accept the local SSL certificate prompt when asked, and open `https://realtproperties.uk`.
+After saving the file, run `pnpm dev`, accept the local SSL certificate prompt when asked, and open `https://dev.realtproperties.uk:3000`.
+
+> **Note:** If you use a VPN (system-wide or browser extension), disable it before opening the local domain, as it may route traffic through an external server and block access to `dev.realtproperties.uk`.
 
 ## Project Architecture
 
