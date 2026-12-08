@@ -1,0 +1,49 @@
+# Dependencies and generated build output
+**/node_modules
+**/.pnpm-store
+**/.next
+out
+build
+**/coverage
+**/.cache
+**/.turbo
+**/.parcel-cache
+**/.vercel
+**/*.tsbuildinfo
+
+# Version control and local editor files
+**/.git
+**/.idea
+**/.vscode
+**/.DS_Store
+**/Thumbs.db
+
+# Local environment and credential files
+**/.env
+**/.env.*
+**/*.env
+**/*.env.*
+**/.npmrc
+**/.aws
+**/.ssh
+**/.kube
+**/.codex
+**/.agents
+
+# Local certificates and private keys
+**/certificates
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.crt
+**/*.cer
+
+# Logs and temporary files
+**/*.log
+**/*.log.*
+**/*.tmp
+**/*.temp
+**/*.swp
+**/*.swo
+**/*~
