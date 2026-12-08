@@ -15,6 +15,7 @@ Inctagram Frontend is the frontend application for the Inctagram social network.
 - [Dependency Management](#dependency-management)
 - [Git Workflow](#git-workflow)
 - [Verification Before a PR](#verification-before-a-pr)
+- [Production Deployment](#production-deployment)
 - [Planned Integrations](#planned-integrations)
 - [Documentation](#documentation)
 
@@ -26,6 +27,7 @@ Versions below are declared in `package.json`. A caret (`^`) denotes a compatibl
 | ------------ | --------------------- | ---------------- | ---------------------------------- |
 | Core         | Next.js               | 16.4.6           | App Router and application build   |
 | Core         | React                 | 19.3.0           | UI rendering                       |
+| Core         | Node.js               | 24.23.0 LTS      | Development and production runtime |
 | Core         | TypeScript            | ^5               | Type checking                      |
 | Core         | CSS and CSS Modules   | Next.js built-in | Global and locally scoped styles   |
 | Core         | pnpm                  | 11.23.0          | Dependency management              |
@@ -46,10 +48,10 @@ Next.js builds and serves the application. Vite is used only by the test infrast
 ## Prerequisites
 
 - Git
-- Node.js
+- Node.js 24.23.0 LTS (see `.nvmrc`)
 - pnpm 11.23.0
 
-The currently checked local environment uses Node.js 25.2.1 and pnpm 11.23.0. A shared Node.js version for the team and CI/CD has not yet been agreed. Compatibility with other Node.js versions has not been verified.
+Use the versions declared in `.nvmrc` and `package.json`. Install dependencies with pnpm using the committed lockfile.
 
 ## Getting Started
 
@@ -60,7 +62,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). If port 3000 is occupied, check the terminal for the port selected by Next.js. The current home page is `src/app/page.tsx`.
+Open `https://dev.realtproperties.uk:3000` after configuring the local domain and HTTPS as described below. If port 3000 is occupied, check the terminal for the port selected by Next.js. The current home page is `src/app/page.tsx`.
 
 The `prepare` script runs during dependency installation and configures Husky in the local Git repository.
 
@@ -71,6 +73,7 @@ The `prepare` script runs during dependency installation and configures Husky in
 | `pnpm install --frozen-lockfile` | Install dependencies from the lockfile      | Writes `node_modules` and prepares Husky           |
 | `pnpm dev`                       | Start the Next.js development server        | May generate ignored Next.js files                 |
 | `pnpm build`                     | Create a production build with Next.js      | Writes ignored build output                        |
+| `pnpm run build:production`      | Create the production deployment build      | Writes ignored build output                        |
 | `pnpm start`                     | Serve an existing production build          | Does not format source files                       |
 | `pnpm lint`                      | Run ESLint                                  | Checks only                                        |
 | `pnpm lint:css`                  | Run Stylelint on `src/**/*.css`             | Checks only                                        |
@@ -79,6 +82,7 @@ The `prepare` script runs during dependency installation and configures Husky in
 | `pnpm format:check`              | Check Prettier formatting                   | Checks only                                        |
 | `pnpm test`                      | Run Vitest once                             | Checks only; may write ignored cache files         |
 | `pnpm test:watch`                | Run Vitest in watch mode                    | Checks only; may write ignored cache files         |
+| `pnpm exec next typegen`         | Generate Next.js types for TypeScript       | Writes ignored Next.js files                       |
 | `pnpm exec tsc --noEmit`         | Check TypeScript without emitted JavaScript | Checks only; may write an ignored TypeScript cache |
 | `pnpm run prepare`               | Set up Husky for the local repository       | Updates local hook files and `core.hooksPath`      |
 
@@ -445,15 +449,22 @@ The `main` branch is protected. Introduce changes through PRs; at least one appr
 ## Verification Before a PR
 
 ```bash
-pnpm lint
-pnpm lint:css
-pnpm format:check
+pnpm exec next typegen
 pnpm exec tsc --noEmit
-pnpm test
-pnpm build
+pnpm run lint
+pnpm run format:check
+pnpm run lint:css
+pnpm run test
+pnpm run build:production
 ```
 
-These checks have passed in the current local environment. A clean installation on another developer's machine or in CI/CD has not yet been verified.
+Run these checks before requesting review. A local pass does not replace verification in the deployment environment.
+
+## Production Deployment
+
+The production configuration uses Docker, Jenkins, and Kubernetes. The Next.js server listens on port 3000; the existing Kubernetes Service maps port 4503 to targetPort 3000. The intended application address is `https://inctagram.realtproperties.uk`. Publication and HTTPS availability have not yet been verified.
+
+After the Pull Request is reviewed and approved, the IT-Incubator instruction provides the comment `Run Build Production` to start the production build. Verify the actual Jenkins job settings before the first run. Merge the Pull Request only after a successful deployment and verification of the published application.
 
 ## Planned Integrations
 
@@ -465,7 +476,7 @@ These checks have passed in the current local environment. A clean installation 
 | TanStack Query             | Server-state management for future API integration                        |
 | E2E testing infrastructure | Browser-level user journey testing; the tool will be chosen with the team |
 
-Radix UI Primitives are planned for the separate UI Kit, which will develop in parallel with the application. Storybook is also planned for UI development. TanStack Query is planned before API interaction work. Base pages, further FSD implementation, and Kubernetes deployment belong to later tasks. Kubernetes deployment is not complete, and its exact Jira dependencies have not been confirmed.
+Radix UI Primitives are planned for the separate UI Kit, which will develop in parallel with the application. Storybook is also planned for UI development. TanStack Query is planned before API interaction work. Base pages and further FSD implementation belong to later tasks. Kubernetes deployment is being prepared in SCRUM-37 and has not yet been completed.
 
 ## Documentation
 
