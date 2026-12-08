@@ -1,5 +1,13 @@
-import { ProfilePage } from '@/views/profile';
+import { redirect } from 'next/navigation';
 
-export default function Page() {
-  return <ProfilePage />;
+export default function ProfileRedirectPage() {
+  // Заглушка авторизации (позже заменится на проверку токена/сессии)
+  const isAuth = true;
+  const myId = '123';
+
+  if (!isAuth) {
+    redirect('/');
+  }
+
+  redirect(`/profile/${myId}`);
 }
