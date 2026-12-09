@@ -1,0 +1,118 @@
+:root {
+  --color-accent-100: #73a5ff;
+  --color-accent-300: #4c8dff;
+  --color-accent-500: #397df6;
+  --color-accent-700: #2f68cc;
+  --color-accent-900: #234e99;
+  --color-danger-100: #ff8099;
+  --color-danger-300: #f23d61;
+  --color-danger-500: #cc1439;
+  --color-danger-700: #990f2b;
+  --color-danger-900: #660a1d;
+  --color-warning-100: #ffd073;
+  --color-warning-300: #e5ac39;
+  --color-warning-500: #d99000;
+  --color-warning-700: #960;
+  --color-warning-900: #640;
+  --color-success-100: #80ffbf;
+  --color-success-300: #22e584;
+  --color-success-500: #14cc70;
+  --color-success-700: #0f9954;
+  --color-success-900: #0a6638;
+  --color-dark-100: #4c4c4c;
+  --color-dark-300: #333;
+  --color-dark-500: #171717;
+  --color-dark-700: #0d0d0d;
+  --color-dark-900: #000;
+  --color-light-100: #fff;
+  --color-light-300: #f7fbff;
+  --color-light-500: #edf3fa;
+  --color-light-700: #d5dae0;
+  --color-light-900: #8d9094;
+  --color-text-primary: var(--color-dark-900);
+  --color-text-secondary: var(--color-dark-100);
+  --color-text-disabled: var(--color-light-900);
+  --color-bg-page: var(--color-light-100);
+  --color-bg-surface: var(--color-light-300);
+  --color-bg-hover: var(--color-light-500);
+  --color-bg-disabled: var(--color-light-500);
+  --color-border: var(--color-light-700);
+  --color-border-strong: var(--color-dark-100);
+  --color-accent: var(--color-accent-700);
+  --color-accent-hover: var(--color-accent-900);
+  --color-accent-active: var(--color-accent-900);
+  --color-focus: var(--color-accent-500);
+  --color-danger: var(--color-danger-500);
+  --color-warning: var(--color-warning-900);
+  --color-success: var(--color-success-900);
+  --color-checkbox-fill: var(--color-dark-900);
+  --color-checkbox-mark: var(--color-light-100);
+  --color-checkbox-border: var(--color-dark-100);
+  --color-checkbox-active: var(--color-light-700);
+  --color-checkbox-disabled-fill: var(--color-light-700);
+  --color-checkbox-disabled-mark: var(--color-light-900);
+  --font-family: inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 26px;
+  --line-height-sm: 16px;
+  --line-height-md: 24px;
+  --line-height-lg: 36px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --letter-spacing-normal: 0;
+  --font-large: var(--font-weight-semibold) var(--font-size-2xl) / var(--line-height-lg)
+    var(--font-family);
+  --font-h1: var(--font-weight-bold) var(--font-size-xl) / var(--line-height-lg) var(--font-family);
+  --font-h2: var(--font-weight-bold) var(--font-size-lg) / var(--line-height-md) var(--font-family);
+  --font-h3: var(--font-weight-semibold) var(--font-size-md) / var(--line-height-md)
+    var(--font-family);
+  --font-text-16: var(--font-weight-regular) var(--font-size-md) / var(--line-height-md)
+    var(--font-family);
+  --font-text-16-bold: var(--font-weight-bold) var(--font-size-md) / var(--line-height-md)
+    var(--font-family);
+  --font-text-14: var(--font-weight-regular) var(--font-size-sm) / var(--line-height-md)
+    var(--font-family);
+  --font-text-14-medium: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-md)
+    var(--font-family);
+  --font-text-14-bold: var(--font-weight-bold) var(--font-size-sm) / var(--line-height-md)
+    var(--font-family);
+  --font-small: var(--font-weight-regular) var(--font-size-xs) / var(--line-height-sm)
+    var(--font-family);
+  --font-small-semibold: var(--font-weight-semibold) var(--font-size-xs) / var(--line-height-sm)
+    var(--font-family);
+  --font-link: var(--font-text-14);
+  --font-small-link: var(--font-small);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-primary: var(--color-light-100);
+    --color-text-secondary: var(--color-light-900);
+    --color-text-disabled: var(--color-dark-100);
+    --color-bg-page: var(--color-dark-700);
+    --color-bg-surface: var(--color-dark-500);
+    --color-bg-hover: var(--color-dark-700);
+    --color-bg-disabled: var(--color-dark-300);
+    --color-border: var(--color-dark-300);
+    --color-border-strong: var(--color-light-900);
+    --color-accent: var(--color-accent-100);
+    --color-accent-hover: var(--color-accent-300);
+    --color-accent-active: var(--color-accent-500);
+    --color-focus: var(--color-accent-100);
+    --color-danger: var(--color-danger-100);
+    --color-warning: var(--color-warning-100);
+    --color-success: var(--color-success-100);
+    --color-checkbox-fill: var(--color-light-100);
+    --color-checkbox-mark: var(--color-dark-900);
+    --color-checkbox-border: var(--color-light-500);
+    --color-checkbox-active: var(--color-dark-100);
+    --color-checkbox-disabled-fill: var(--color-dark-100);
+    --color-checkbox-disabled-mark: var(--color-light-700);
+  }
+}

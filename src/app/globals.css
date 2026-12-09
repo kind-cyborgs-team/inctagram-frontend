@@ -1,3 +1,6 @@
+@import url('../shared/styles/fonts.css');
+@import url('../shared/styles/tokens.css');
+
 :root {
   --background: #fff;
   --foreground: #171717;

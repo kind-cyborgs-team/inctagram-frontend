@@ -1,0 +1,127 @@
+.button {
+  --button-bg: var(--color-accent-500);
+  --button-hover-bg: var(--color-accent-100);
+  --button-active-bg: var(--color-accent-700);
+  --button-disabled-bg: var(--color-accent-900);
+  --button-text: var(--color-light-100);
+  --button-hover-text: var(--color-light-100);
+  --button-active-text: var(--color-light-500);
+  --button-disabled-text: var(--color-light-900);
+  --button-focus-text: var(--button-text);
+  --button-border: transparent;
+  --button-hover-border: transparent;
+  --button-active-border: transparent;
+  --button-disabled-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 24px;
+  border: 0;
+  border-radius: 2px;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  box-shadow: inset 0 0 0 1px var(--button-border);
+  font: var(--font-h3);
+  letter-spacing: var(--letter-spacing-normal);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  vertical-align: middle;
+}
+
+.primary {
+  --button-bg: var(--color-accent-500);
+}
+
+.secondary {
+  --button-bg: var(--color-dark-300);
+  --button-hover-bg: var(--color-dark-100);
+
+  /* Figma Secondary Active is an unstyled color outside the shared palette. */
+  --button-active-bg: #212121;
+  --button-disabled-bg: var(--color-dark-500);
+  --button-active-text: var(--color-light-100);
+}
+
+.outline,
+.text {
+  --button-bg: transparent;
+  --button-hover-bg: transparent;
+  --button-active-bg: transparent;
+  --button-disabled-bg: transparent;
+  --button-text: var(--color-accent-500);
+  --button-hover-text: var(--color-accent-100);
+  --button-active-text: var(--color-accent-700);
+  --button-disabled-text: var(--color-accent-900);
+}
+
+.outline {
+  --button-border: var(--color-accent-500);
+  --button-hover-border: var(--color-accent-100);
+  --button-active-border: var(--color-accent-700);
+  --button-disabled-border: var(--color-accent-900);
+  --button-focus-text: var(--color-accent-700);
+}
+
+.compact {
+  padding-inline: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.icon > svg,
+.icon > img {
+  width: 100%;
+  height: 100%;
+}
+
+/* data-preview-state is only used by the inert showcase samples. */
+.button:where(:hover, [data-preview-state='hover']):not(:disabled) {
+  background-color: var(--button-hover-bg);
+  color: var(--button-hover-text);
+  box-shadow: inset 0 0 0 1px var(--button-hover-border);
+}
+
+.button:where(:active, [data-preview-state='active']):not(:disabled) {
+  background-color: var(--button-active-bg);
+  color: var(--button-active-text);
+  box-shadow: inset 0 0 0 1px var(--button-active-border);
+}
+
+.button:where(:focus-visible, [data-preview-state='focus']):not(:disabled) {
+  color: var(--button-focus-text);
+  outline: 2px solid var(--color-accent-700);
+  outline-offset: 0;
+}
+
+.secondary:where(:focus-visible, [data-preview-state='focus']):not(:disabled) {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--color-accent-300);
+}
+
+.outline:where(:focus-visible, [data-preview-state='focus']):not(:disabled) {
+  box-shadow: none;
+}
+
+.button:disabled {
+  background-color: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
+  box-shadow: inset 0 0 0 1px var(--button-disabled-border);
+  cursor: not-allowed;
+  opacity: 1;
+}
