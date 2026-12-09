@@ -1,0 +1,1 @@
+export { resolveProfileModalConflict } from './resolveModalConflict';

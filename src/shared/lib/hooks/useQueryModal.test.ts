@@ -11,7 +11,7 @@ vi.mock('next/navigation', () => ({
     push: pushMock,
     replace: replaceMock,
   }),
-  usePathname: () => '/profile',
+  usePathname: () => '/profile/123',
   useSearchParams: () => new URLSearchParams(currentSearch),
 }));
 
@@ -21,41 +21,43 @@ describe('useQueryModal', () => {
     currentSearch = '';
   });
 
-  it('возвращает isOpen = false, если параметр modal не совпадает', () => {
-    currentSearch = 'modal=edit-profile';
-    const { result } = renderHook(() => useQueryModal('create-post'));
-
-    expect(result.current.isOpen).toBe(false);
-  });
-
-  it('возвращает isOpen = true, если параметр modal совпадает', () => {
-    currentSearch = 'modal=create-post';
-    const { result } = renderHook(() => useQueryModal('create-post'));
+  it('открывает и закрывает модалку по конкретному значению параметра (?action=create)', () => {
+    currentSearch = 'action=create';
+    const { result } = renderHook(() =>
+      useQueryModal('action', 'create', { exclusiveKeys: ['postId'] }),
+    );
 
     expect(result.current.isOpen).toBe(true);
-  });
-
-  it('открывает модалку и сохраняет существующие query-параметры', () => {
-    currentSearch = 'tab=posts';
-    const { result } = renderHook(() => useQueryModal('view-post'));
 
     act(() => {
-      result.current.openModal({ postId: 42 });
+      result.current.closeModal();
     });
 
-    expect(pushMock).toHaveBeenCalledWith('/profile?tab=posts&modal=view-post&postId=42', {
+    expect(replaceMock).toHaveBeenCalledWith('/profile/123', { scroll: false });
+  });
+
+  it('открывает модалку по любому значению параметра (?postId=456) и удаляет конфликтующие ключи', () => {
+    currentSearch = 'action=create&tab=posts';
+    const { result } = renderHook(() =>
+      useQueryModal('postId', undefined, { exclusiveKeys: ['action'] }),
+    );
+
+    expect(result.current.isOpen).toBe(false);
+
+    act(() => {
+      result.current.openModal(456);
+    });
+
+    expect(pushMock).toHaveBeenCalledWith('/profile/123?tab=posts&postId=456', {
       scroll: false,
     });
   });
 
-  it('закрывает модалку и удаляет указанные дополнительные параметры', () => {
-    currentSearch = 'tab=posts&modal=view-post&postId=42';
-    const { result } = renderHook(() => useQueryModal('view-post'));
+  it('определяет isOpen = true и возвращает paramValue при наличии postId в URL', () => {
+    currentSearch = 'postId=456';
+    const { result } = renderHook(() => useQueryModal('postId'));
 
-    act(() => {
-      result.current.closeModal(['postId']);
-    });
-
-    expect(replaceMock).toHaveBeenCalledWith('/profile?tab=posts', { scroll: false });
+    expect(result.current.isOpen).toBe(true);
+    expect(result.current.paramValue).toBe('456');
   });
 });

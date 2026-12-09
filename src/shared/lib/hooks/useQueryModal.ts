@@ -3,38 +3,47 @@
 import { useCallback } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-type QueryParamValue = string | number | boolean | null | undefined;
+type QueryValue = string | number;
 
 type UseQueryModalOptions = {
-  /** Имя query-параметра в URL (по умолчанию 'modal') */
-  paramName?: string;
   /** Использовать replace вместо push при закрытии, чтобы не засорять историю браузера */
   replaceOnClose?: boolean;
+  /** Дополнительные query-параметры, которые нужно удалить при открытии (чтобы не открывать две модалки) */
+  exclusiveKeys?: string[];
 };
 
-export function useQueryModal<T extends string = string>(
-  modalName: T,
+export function useQueryModal(
+  paramKey: string,
+  expectedValue?: QueryValue,
   options: UseQueryModalOptions = {},
 ) {
-  const { paramName = 'modal', replaceOnClose = true } = options;
+  const { replaceOnClose = true, exclusiveKeys = [] } = options;
 
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const isOpen = searchParams.get(paramName) === modalName;
+  const currentValue = searchParams.get(paramKey);
+
+  const isOpen =
+    expectedValue !== undefined ? currentValue === String(expectedValue) : Boolean(currentValue);
 
   const openModal = useCallback(
-    (extraParams?: Record<string, QueryParamValue>) => {
+    (value?: QueryValue, extraParams?: Record<string, QueryValue | undefined>) => {
+      const nextValue = value ?? expectedValue;
+      if (nextValue === undefined) return;
+
       const params = new URLSearchParams(searchParams.toString());
-      params.set(paramName, modalName);
+
+      exclusiveKeys.forEach((key) => params.delete(key));
+      params.set(paramKey, String(nextValue));
 
       if (extraParams) {
-        Object.entries(extraParams).forEach(([key, value]) => {
-          if (value === undefined || value === null) {
+        Object.entries(extraParams).forEach(([key, val]) => {
+          if (val === undefined) {
             params.delete(key);
           } else {
-            params.set(key, String(value));
+            params.set(key, String(val));
           }
         });
       }
@@ -42,15 +51,14 @@ export function useQueryModal<T extends string = string>(
       const query = params.toString();
       router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
     },
-    [modalName, paramName, pathname, router, searchParams],
+    [exclusiveKeys, expectedValue, paramKey, pathname, router, searchParams],
   );
 
   const closeModal = useCallback(
-    (keysToRemove: string[] = []) => {
+    (extraKeysToRemove: string[] = []) => {
       const params = new URLSearchParams(searchParams.toString());
-      params.delete(paramName);
-
-      keysToRemove.forEach((key) => params.delete(key));
+      params.delete(paramKey);
+      extraKeysToRemove.forEach((key) => params.delete(key));
 
       const query = params.toString();
       const targetUrl = query ? `${pathname}?${query}` : pathname;
@@ -61,11 +69,12 @@ export function useQueryModal<T extends string = string>(
         router.push(targetUrl, { scroll: false });
       }
     },
-    [paramName, pathname, replaceOnClose, router, searchParams],
+    [paramKey, pathname, replaceOnClose, router, searchParams],
   );
 
   return {
     isOpen,
+    paramValue: currentValue,
     openModal,
     closeModal,
     searchParams,
