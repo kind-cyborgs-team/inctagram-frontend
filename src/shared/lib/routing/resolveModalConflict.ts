@@ -1,20 +1,52 @@
 import { redirect } from 'next/navigation';
 
-type RawSearchParams = Record<string, string | string[] | undefined>;
+export type RawSearchParams = Record<string, string | string[] | undefined>;
+
+export type ModalConflictRule = {
+  /** Приоритетный query-параметр (например, 'postId') */
+  primaryKey: string;
+  /** Конфликтующий параметр, который нужно удалить (например, 'action') */
+  conflictingKey: string;
+  /** Опциональное конкретное значение конфликтующего параметра (например, 'create') */
+  conflictingValue?: string;
+};
 
 /**
- * Если в URL одновременно заданы postId и action=create,
- * убирает action на стороне сервера и делает редирект.
+ * Извлекает первое значение параметра так же, как URLSearchParams.prototype.get(),
+ * обеспечивая единую семантику на сервере и клиенте.
  */
-export function resolveProfileModalConflict(pathname: string, searchParams: RawSearchParams): void {
-  const hasPostId = Boolean(searchParams.postId);
-  const action = Array.isArray(searchParams.action) ? searchParams.action[0] : searchParams.action;
+export function getFirstQueryParam(searchParams: RawSearchParams, key: string): string | null {
+  const raw = searchParams[key];
+  if (raw === undefined) return null;
+  return Array.isArray(raw) ? (raw[0] ?? null) : raw;
+}
 
-  if (hasPostId && action === 'create') {
+/**
+ * Универсальная серверная утилита разрешения конфликтов query-параметров.
+ * Если primaryKey задан непустым значением и присутствует conflictingKey
+ * (с учётом conflictingValue, если указан), удаляет conflictingKey и делает redirect.
+ */
+export function resolveModalConflict(
+  pathname: string,
+  searchParams: RawSearchParams,
+  rule: ModalConflictRule,
+): void {
+  const { primaryKey, conflictingKey, conflictingValue } = rule;
+
+  const primaryVal = getFirstQueryParam(searchParams, primaryKey);
+  const hasPrimary = primaryVal !== null && primaryVal !== '';
+
+  const conflictVal = getFirstQueryParam(searchParams, conflictingKey);
+  const hasConflict =
+    conflictingValue !== undefined
+      ? conflictVal === conflictingValue
+      : conflictVal !== null && conflictVal !== '';
+
+  if (hasPrimary && hasConflict) {
     const params = new URLSearchParams();
 
     Object.entries(searchParams).forEach(([key, value]) => {
-      if (key === 'action' || value === undefined) return;
+      if (key === conflictingKey || value === undefined) return;
 
       if (Array.isArray(value)) {
         value.forEach((v) => params.append(key, v));

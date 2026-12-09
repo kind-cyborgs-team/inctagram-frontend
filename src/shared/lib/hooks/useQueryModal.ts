@@ -8,15 +8,43 @@ type QueryValue = string | number;
 type UseQueryModalOptions = {
   /** Использовать replace вместо push при закрытии, чтобы не засорять историю браузера */
   replaceOnClose?: boolean;
-  /** Дополнительные query-параметры, которые нужно удалить при открытии (чтобы не открывать две модалки) */
+  /** Дополнительные query-параметры, которые нужно удалить при открытии */
   exclusiveKeys?: string[];
+};
+
+type ExtraParams = Record<string, QueryValue | undefined>;
+
+type FixedValueModalReturn = {
+  isOpen: boolean;
+  paramValue: string | null;
+  openModal: (extraParams?: ExtraParams) => void;
+  closeModal: (extraKeysToRemove?: string[]) => void;
+  searchParams: ReturnType<typeof useSearchParams>;
+};
+
+type DynamicValueModalReturn = {
+  isOpen: boolean;
+  paramValue: string | null;
+  openModal: (value: QueryValue, extraParams?: ExtraParams) => void;
+  closeModal: (extraKeysToRemove?: string[]) => void;
+  searchParams: ReturnType<typeof useSearchParams>;
 };
 
 export function useQueryModal(
   paramKey: string,
+  expectedValue: QueryValue,
+  options?: UseQueryModalOptions,
+): FixedValueModalReturn;
+export function useQueryModal(
+  paramKey: string,
+  expectedValue?: undefined,
+  options?: UseQueryModalOptions,
+): DynamicValueModalReturn;
+export function useQueryModal(
+  paramKey: string,
   expectedValue?: QueryValue,
   options: UseQueryModalOptions = {},
-) {
+): FixedValueModalReturn | DynamicValueModalReturn {
   const { replaceOnClose = true, exclusiveKeys = [] } = options;
 
   const router = useRouter();
@@ -24,20 +52,24 @@ export function useQueryModal(
   const searchParams = useSearchParams();
 
   const currentValue = searchParams.get(paramKey);
+  const hasNonEmptyValue = currentValue !== null && currentValue !== '';
 
   const isOpen =
-    expectedValue !== undefined ? currentValue === String(expectedValue) : Boolean(currentValue);
+    expectedValue !== undefined ? currentValue === String(expectedValue) : hasNonEmptyValue;
 
   const openModal = useCallback(
-    (value?: QueryValue, extraParams?: Record<string, QueryValue | undefined>) => {
-      const nextValue = value ?? expectedValue;
-      if (nextValue === undefined) return;
+    (valueOrExtra?: QueryValue | ExtraParams, maybeExtra?: ExtraParams) => {
+      const isFixedValue = expectedValue !== undefined;
+
+      const nextValue = isFixedValue ? expectedValue : (valueOrExtra as QueryValue | undefined);
+
+      const extraParams = isFixedValue ? (valueOrExtra as ExtraParams | undefined) : maybeExtra;
+
+      if (nextValue === undefined || String(nextValue) === '') return;
 
       const params = new URLSearchParams(searchParams.toString());
 
-      exclusiveKeys.forEach((key) => params.delete(key));
-      params.set(paramKey, String(nextValue));
-
+      // 1. Сначала дополнительные параметры
       if (extraParams) {
         Object.entries(extraParams).forEach(([key, val]) => {
           if (val === undefined) {
@@ -47,6 +79,12 @@ export function useQueryModal(
           }
         });
       }
+
+      // 2. Затем удаляем exclusiveKeys
+      exclusiveKeys.forEach((key) => params.delete(key));
+
+      // 3. В самом конце устанавливаем основной paramKey
+      params.set(paramKey, String(nextValue));
 
       const query = params.toString();
       router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
@@ -74,7 +112,7 @@ export function useQueryModal(
 
   return {
     isOpen,
-    paramValue: currentValue,
+    paramValue: hasNonEmptyValue ? currentValue : null,
     openModal,
     closeModal,
     searchParams,

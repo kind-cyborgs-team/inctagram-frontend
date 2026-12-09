@@ -21,7 +21,7 @@ describe('useQueryModal', () => {
     currentSearch = '';
   });
 
-  it('открывает и закрывает модалку по конкретному значению параметра (?action=create)', () => {
+  it('открывает и закрывает модалку с фиксированным значением (?action=create)', () => {
     currentSearch = 'action=create';
     const { result } = renderHook(() =>
       useQueryModal('action', 'create', { exclusiveKeys: ['postId'] }),
@@ -36,24 +36,34 @@ describe('useQueryModal', () => {
     expect(replaceMock).toHaveBeenCalledWith('/profile/123', { scroll: false });
   });
 
-  it('открывает модалку по любому значению параметра (?postId=456) и удаляет конфликтующие ключи', () => {
+  it('не позволяет extraParams перезаписать основной paramKey или вернуть exclusiveKeys', () => {
     currentSearch = 'action=create&tab=posts';
     const { result } = renderHook(() =>
       useQueryModal('postId', undefined, { exclusiveKeys: ['action'] }),
     );
 
-    expect(result.current.isOpen).toBe(false);
-
     act(() => {
-      result.current.openModal(456);
+      result.current.openModal(456, {
+        postId: 999,
+        action: 'create',
+        extra: 'ok',
+      });
     });
 
-    expect(pushMock).toHaveBeenCalledWith('/profile/123?tab=posts&postId=456', {
+    expect(pushMock).toHaveBeenCalledWith('/profile/123?tab=posts&postId=456&extra=ok', {
       scroll: false,
     });
   });
 
-  it('определяет isOpen = true и возвращает paramValue при наличии postId в URL', () => {
+  it('считает модалку закрытой при пустом или первом пустом повторяющемся параметре (?postId=&postId=456)', () => {
+    currentSearch = 'postId=&postId=456';
+    const { result } = renderHook(() => useQueryModal('postId'));
+
+    expect(result.current.isOpen).toBe(false);
+    expect(result.current.paramValue).toBeNull();
+  });
+
+  it('определяет isOpen = true при непустом значении postId', () => {
     currentSearch = 'postId=456';
     const { result } = renderHook(() => useQueryModal('postId'));
 

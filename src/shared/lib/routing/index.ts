@@ -1,1 +1,6 @@
-export { resolveProfileModalConflict } from './resolveModalConflict';
+export {
+  getFirstQueryParam,
+  resolveModalConflict,
+  type ModalConflictRule,
+  type RawSearchParams,
+} from './resolveModalConflict';
