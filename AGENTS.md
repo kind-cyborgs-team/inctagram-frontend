@@ -39,3 +39,9 @@ Stay within the assigned task and preserve existing behavior. Avoid unapproved r
 ### Validation, Git, and security
 
 Use existing package scripts for checks relevant to the task. Check TypeScript, linting, formatting, relevant tests, and a production build when appropriate. Review the Git diff, report failures, and never claim an unrun check passed. Do not run `git commit`, `git push`, `git merge`, `git rebase`, switch branches, delete user changes, use destructive Git commands, or change system settings without explicit authorization. Explicit task instructions take precedence for ordinary actions they authorize. Never add secrets, tokens, private keys, local certificates, or confidential files to Git, and never print secret contents in terminal output or reports.
+
+### SCRUM-37 deployment
+
+Use Node.js 24.23.0 LTS from `.nvmrc` and pnpm 11.23.0. Install dependencies with `pnpm install --frozen-lockfile`; use the existing `pnpm dev` for local development and `pnpm run build:production` for a production build. The quality-check commands are listed in README.
+
+Production uses Docker, Jenkins, and Kubernetes. The Next.js container listens on port 3000; the existing Service maps port 4503 to targetPort 3000. Verify the Jenkins job settings before using the IT-Incubator PR comment `Run Build Production`. Merge only after successful deployment and verification of the published application; do not treat the intended production URL as proof that publication or HTTPS already works.
