@@ -8,7 +8,7 @@ export function AuthLayout({ children }: Props) {
   return (
     <div>
       <header>{/* Base Header placeholder */}</header>
-      <main>{children}</main>
+      <div>{children}</div>
     </div>
   );
 }
