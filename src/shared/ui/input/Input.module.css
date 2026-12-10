@@ -1,0 +1,256 @@
+.field {
+  --input-border: var(--color-dark-100);
+  --input-text: var(--color-text-secondary);
+  --input-label: var(--color-text-secondary);
+  --input-icon: var(--color-text-primary);
+  --input-background: transparent;
+  --input-focus: var(--color-accent-500);
+
+  display: inline-flex;
+  flex-direction: column;
+  width: 279px;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+  vertical-align: top;
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.search {
+  --input-focus: var(--color-accent-700);
+
+  width: 315px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.label {
+  color: var(--input-label);
+  font: var(--font-text-14);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: 2px;
+  background-color: var(--input-background);
+  box-shadow: inset 0 0 0 1px var(--input-border);
+}
+
+.search .control {
+  --input-icon: var(--input-text);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Reset global native-field styling; the common control draws the border. */
+.control .input {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--input-text);
+  font: var(--font-text-16);
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--input-text);
+  opacity: 1;
+}
+
+.control .input:hover:not(:disabled) {
+  background: transparent;
+}
+
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration {
+  display: none;
+}
+
+.input::-ms-reveal {
+  display: none;
+}
+
+.control:has(.input:hover) {
+  --input-border: var(--color-light-900);
+}
+
+.control:has(.input:focus),
+.control:has(.visibility-button:focus-visible) {
+  outline: 2px solid var(--input-focus);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.control:has(.input:active) {
+  --input-border: var(--color-text-primary);
+  --input-text: var(--color-text-primary);
+
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--input-border);
+}
+
+.field[data-invalid] .control {
+  --input-border: var(--color-danger-500);
+  --input-text: var(--color-text-primary);
+}
+
+/* Keep preview states in cascade order after the less specific native states. */
+.field:has(.input[data-preview-state='hover']) .control {
+  --input-border: var(--color-light-900);
+}
+
+.field:has(.input[data-preview-state='focus']) .control {
+  outline: 2px solid var(--input-focus);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.field:has(.input[data-preview-state='active']) .control {
+  --input-border: var(--color-text-primary);
+  --input-text: var(--color-text-primary);
+
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--input-border);
+}
+
+.field:has(.input:disabled) {
+  --input-label: var(--color-text-disabled);
+}
+
+.field:has(.input:disabled) .control {
+  --input-border: var(--color-dark-100);
+  --input-text: var(--color-text-disabled);
+  --input-icon: var(--color-text-disabled);
+  --input-background: transparent;
+
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--input-border);
+}
+
+.search:has(.input:disabled) .control {
+  outline: 1px solid var(--input-border);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.field:not(.search):has(.input:active) .control,
+.field:not(.search):has(.input[data-preview-state='active']) .control {
+  --input-background: var(--color-bg-surface);
+}
+
+.start-icon,
+.end-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--input-icon);
+}
+
+.start-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.end-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.start-icon > svg,
+.start-icon > img,
+.end-icon > svg,
+.end-icon > img {
+  width: 100%;
+  height: 100%;
+}
+
+.search-icon,
+.eye-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentcolor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.search-icon {
+  mask-image: url('../../assets/icons/search-outline.svg');
+}
+
+.eye-icon {
+  mask-image: url('../../assets/icons/eye-outline.svg');
+}
+
+.visibility-button {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--input-icon);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.visibility-button[aria-pressed='true']::after {
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: currentcolor;
+  content: '';
+  transform: rotate(-45deg);
+}
+
+.visibility-button:focus-visible {
+  outline: 2px solid var(--input-focus);
+  outline-offset: 2px;
+}
+
+.visibility-button:disabled {
+  background: transparent;
+  color: var(--input-icon);
+  cursor: not-allowed;
+}
+
+.error,
+.helper {
+  margin: 0;
+  font: var(--font-text-14);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--color-danger-500);
+}
+
+.helper {
+  color: var(--color-text-secondary);
+}

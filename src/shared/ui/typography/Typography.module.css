@@ -1,0 +1,80 @@
+.typography {
+  margin: 0;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-normal);
+  font-synthesis: none;
+}
+
+.large {
+  font: var(--font-large);
+}
+
+.h1 {
+  font: var(--font-h1);
+}
+
+.h2 {
+  font: var(--font-h2);
+}
+
+.h3 {
+  font: var(--font-h3);
+}
+
+.text-16 {
+  font: var(--font-text-16);
+}
+
+.text-16-bold {
+  font: var(--font-text-16-bold);
+}
+
+.text-14 {
+  font: var(--font-text-14);
+}
+
+.text-14-medium {
+  font: var(--font-text-14-medium);
+}
+
+.text-14-bold {
+  font: var(--font-text-14-bold);
+}
+
+.small {
+  font: var(--font-small);
+}
+
+.small-semibold {
+  font: var(--font-small-semibold);
+}
+
+.link {
+  font: var(--font-link);
+}
+
+.small-link {
+  font: var(--font-small-link);
+}
+
+.link,
+.small-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover,
+.small-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.link:active,
+.small-link:active {
+  color: var(--color-accent-active);
+}
+
+.typography:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}

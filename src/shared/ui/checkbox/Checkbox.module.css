@@ -1,0 +1,155 @@
+.field {
+  --checkbox-fill: var(--color-checkbox-fill);
+  --checkbox-mark: var(--color-checkbox-mark);
+  --checkbox-border: var(--color-checkbox-border);
+
+  display: inline-flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+  vertical-align: top;
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Figma uses white for the labelled outline and Light/500 for the standalone one. */
+.field:has(.label) {
+  --checkbox-border: var(--color-checkbox-fill);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px;
+}
+
+.root {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 24px;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  isolation: isolate;
+}
+
+.root::before {
+  position: absolute;
+  z-index: -1;
+  inset: -6px;
+  border-radius: 50%;
+  background: transparent;
+  content: '';
+}
+
+.root:where(:hover, [data-preview-state='hover']):not(:disabled)::before,
+:where(.row:has(.label:hover)) .root:not(:disabled)::before {
+  background: var(--color-bg-disabled);
+}
+
+.root:where(:focus-visible, [data-preview-state='focus']):not(:disabled)::before {
+  background: var(--color-bg-surface);
+}
+
+.root:focus-visible {
+  outline: none;
+}
+
+.root:where(:active, [data-preview-state='active']):not(:disabled)::before,
+:where(.row:has(.label:active)) .root:not(:disabled)::before {
+  background: var(--color-checkbox-active);
+}
+
+.outline,
+.indicator,
+.indicator > svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.outline {
+  fill: var(--checkbox-border);
+}
+
+.root[data-state='checked'] .outline,
+.root[data-state='indeterminate'] .outline {
+  display: none;
+}
+
+.box {
+  fill: var(--checkbox-fill);
+}
+
+.check,
+.mixed {
+  fill: var(--checkbox-mark);
+}
+
+.mixed,
+.indicator[data-state='indeterminate'] .check {
+  display: none;
+}
+
+.indicator[data-state='indeterminate'] .mixed {
+  display: block;
+}
+
+.label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font: var(--font-text-14);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.field[data-invalid] {
+  --checkbox-border: var(--color-danger-500);
+}
+
+.root:disabled {
+  --checkbox-fill: var(--color-checkbox-disabled-fill);
+  --checkbox-mark: var(--color-checkbox-disabled-mark);
+  --checkbox-border: var(--color-light-900);
+
+  background: transparent;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.row:has(.root:disabled) .label {
+  color: var(--color-light-900);
+  cursor: not-allowed;
+}
+
+.helper,
+.error {
+  margin: 0;
+  padding-inline: 38px 6px;
+  font: var(--font-text-14);
+  overflow-wrap: anywhere;
+}
+
+.helper {
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--color-danger-500);
+}
