@@ -3,18 +3,16 @@ import { ProfileAccountPage } from '@/views/profile-account';
 import { ProfileDevicesPage } from '@/views/profile-devices';
 import { ProfileGeneralPage } from '@/views/profile-general';
 import { ProfilePaymentsPage } from '@/views/profile-payments';
+import { getFirstQueryParam, type RawSearchParams } from '@/shared/lib/routing';
 
 const VALID_PARTS = ['info', 'devices', 'subscriptions', 'payments'] as const;
 type SettingsPart = (typeof VALID_PARTS)[number];
-
-type RawSearchParams = Record<string, string | string[] | undefined>;
 
 type Props = {
   searchParams: Promise<RawSearchParams>;
 };
 
-function getNormalizedPart(rawPart: string | string[] | undefined): SettingsPart | null {
-  const value = Array.isArray(rawPart) ? rawPart[0] : rawPart;
+function getNormalizedPart(value: string | null): SettingsPart | null {
   if (!value || !VALID_PARTS.includes(value as SettingsPart)) {
     return null;
   }
@@ -29,7 +27,8 @@ const PART_VIEW_MAP: Record<SettingsPart, () => React.JSX.Element> = {
 };
 
 export default async function SettingsPage({ searchParams }: Props) {
-  const { part } = await searchParams;
+  const resolvedSearchParams = await searchParams;
+  const part = getFirstQueryParam(resolvedSearchParams, 'part');
   const activePart = getNormalizedPart(part);
 
   if (!activePart) {
