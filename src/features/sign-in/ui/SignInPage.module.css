@@ -1,0 +1,14 @@
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 60px);
+  padding: 24px 16px;
+}
+
+@media (max-width: 576px) {
+  .page {
+    align-items: flex-start;
+    padding: 17px 15px 36px;
+  }
+}

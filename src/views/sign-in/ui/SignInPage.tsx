@@ -1,7 +1,10 @@
-export const SignInPage = () => {
+import { SignInForm } from '@/features/sign-in';
+import styles from './SignInPage.module.css';
+
+export function SignInPage() {
   return (
-    <main>
-      <h1>Sign In</h1>
+    <main className={styles.page}>
+      <SignInForm />
     </main>
   );
-};
+}

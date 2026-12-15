@@ -1,0 +1,134 @@
+.card {
+  width: 100%;
+  max-width: 378px;
+  padding: 24px;
+  border: 1px solid var(--color-dark-300);
+  border-radius: 2px;
+  background-color: var(--color-dark-500);
+}
+
+.title {
+  margin-bottom: 13px;
+  text-align: center;
+}
+
+.oauth {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.oauth-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.oauth-button:hover {
+  opacity: 0.85;
+}
+
+.oauth-button:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.forgot-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 36px;
+  margin-bottom: 24px;
+}
+
+.forgot-link {
+  color: var(--color-light-900);
+  font: var(--font-text-14);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-link:hover {
+  color: var(--color-light-100);
+}
+
+.server-error {
+  margin: 0 0 16px;
+  color: var(--color-danger-500);
+  font: var(--font-text-14);
+  text-align: center;
+}
+
+.submit-button {
+  margin-bottom: 18px;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.footer-text {
+  margin: 0;
+  color: var(--color-light-100);
+  text-align: center;
+}
+
+.sign-up-link {
+  padding: 6px 12px;
+  color: var(--color-accent-500);
+  font: var(--font-semi-bold-16);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sign-up-link:hover {
+  color: var(--color-accent-300);
+}
+
+@media (max-width: 576px) {
+  .card {
+    max-width: 100%;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+  }
+
+  .title {
+    margin-bottom: 13px;
+  }
+
+  .forgot-wrapper {
+    margin-top: 30px;
+    margin-bottom: 66px;
+  }
+
+  .submit-button {
+    height: 48px;
+    margin-bottom: 24px;
+  }
+
+  .footer {
+    gap: 12px;
+  }
+}
