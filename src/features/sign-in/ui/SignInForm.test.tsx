@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AxiosError, type InternalAxiosRequestConfig } from 'axios';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { baseApi } from '@/shared/api';
 import { SignInForm } from './SignInForm';
 
@@ -31,6 +31,31 @@ function renderSignInForm() {
 describe('SignInForm', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+  });
+
+  it('keeps Sign In button disabled when fields are empty or invalid and validates on blur', async () => {
+    const user = userEvent.setup();
+    renderSignInForm();
+
+    const submitButton = screen.getByRole('button', { name: 'Sign In' });
+    const emailInput = screen.getByLabelText('Email');
+    const passwordInput = screen.getByLabelText('Password');
+
+    expect(submitButton).toBeDisabled();
+
+    await user.type(emailInput, 'invalid-email');
+    await user.click(passwordInput);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'The email must match the format example@example.com',
+    );
+    expect(submitButton).toBeDisabled();
   });
 
   it('sends credentials to /auth/login and redirects to / on success', async () => {
@@ -41,9 +66,15 @@ describe('SignInForm', () => {
 
     renderSignInForm();
 
+    const submitButton = screen.getByRole('button', { name: 'Sign In' });
     await user.type(screen.getByLabelText('Email'), 'user@example.com');
     await user.type(screen.getByLabelText('Password'), 'Secret123!');
-    await user.click(screen.getByRole('button', { name: 'Sign In' }));
+
+    await waitFor(() => {
+      expect(submitButton).toBeEnabled();
+    });
+
+    await user.click(submitButton);
 
     await waitFor(() => {
       expect(postSpy).toHaveBeenCalledWith('/auth/login', {
@@ -52,12 +83,14 @@ describe('SignInForm', () => {
       });
     });
 
+    expect(localStorage.getItem('accessToken')).toBe('token-123');
+
     await waitFor(() => {
       expect(pushMock).toHaveBeenCalledWith('/');
     });
   });
 
-  it('displays error message when API returns 401', async () => {
+  it('highlights Password input and displays error message below it when API returns 401', async () => {
     const user = userEvent.setup();
     const unauthorizedError = new AxiosError('Unauthorized', '401', undefined, undefined, {
       status: 401,
@@ -71,13 +104,23 @@ describe('SignInForm', () => {
 
     renderSignInForm();
 
-    await user.type(screen.getByLabelText('Email'), 'wrong@example.com');
-    await user.type(screen.getByLabelText('Password'), 'WrongPass1!');
-    await user.click(screen.getByRole('button', { name: 'Sign In' }));
+    const emailInput = screen.getByLabelText('Email');
+    const passwordInput = screen.getByLabelText('Password');
+    const submitButton = screen.getByRole('button', { name: 'Sign In' });
+
+    await user.type(emailInput, 'wrong@example.com');
+    await user.type(passwordInput, 'WrongPass1!');
+
+    await waitFor(() => {
+      expect(submitButton).toBeEnabled();
+    });
+
+    await user.click(submitButton);
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'The email or password are incorrect',
     );
+    expect(passwordInput).toHaveAttribute('aria-invalid', 'true');
     expect(pushMock).not.toHaveBeenCalled();
   });
 });

@@ -1,51 +1,23 @@
 'use client';
 
-import { isAxiosError } from 'axios';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import Link from 'next/link';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Typography } from '@/shared/ui/typography';
-import { useSignInMutation } from '../api/signInApi';
-import type { SignInRequest } from '../model/signIn.types';
+import { useSignInForm } from '../model/useSignInForm';
+import { GitHubIcon, GoogleIcon } from './OAuthIcons';
 import styles from './SignInForm.module.css';
 
-const INVALID_CREDENTIALS_MESSAGE = 'The email or password are incorrect';
-
 export function SignInForm() {
-  const router = useRouter();
-  const [authError, setAuthError] = useState<string | null>(null);
-  const { mutateAsync: signIn, isPending } = useSignInMutation();
-
   const {
     register,
     handleSubmit,
-    formState: { errors },
-  } = useForm<SignInRequest>({
-    defaultValues: {
-      email: '',
-      password: '',
-    },
-  });
-
-  const onSubmit = async (values: SignInRequest) => {
-    setAuthError(null);
-
-    try {
-      const response = await signIn(values);
-
-      if (response?.accessToken && typeof window !== 'undefined') {
-        localStorage.setItem('accessToken', response.accessToken);
-      }
-
-      router.push('/');
-    } catch (error) {
-      if (isAxiosError(error) && error.response?.status === 401) {
-        setAuthError(INVALID_CREDENTIALS_MESSAGE);
-      }
-    }
-  };
+    errors,
+    serverError,
+    isSubmitDisabled,
+    signInSubmitHandler,
+    clearServerAuthErrorHandler,
+  } = useSignInForm();
 
   return (
     <section className={styles.card}>
@@ -53,7 +25,17 @@ export function SignInForm() {
         Sign In
       </Typography>
 
-      <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+      <div className={styles.oauth}>
+        <button type="button" className={styles['oauth-button']} aria-label="Sign in with Google">
+          <GoogleIcon />
+        </button>
+
+        <button type="button" className={styles['oauth-button']} aria-label="Sign in with GitHub">
+          <GitHubIcon />
+        </button>
+      </div>
+
+      <form className={styles.form} onSubmit={handleSubmit(signInSubmitHandler)} noValidate>
         <div className={styles.fields}>
           <Input
             label="Email"
@@ -68,6 +50,7 @@ export function SignInForm() {
                 value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                 message: 'The email must match the format example@example.com',
               },
+              onChange: clearServerAuthErrorHandler,
             })}
           />
 
@@ -80,20 +63,42 @@ export function SignInForm() {
             error={errors.password?.message}
             {...register('password', {
               required: 'Password is required',
+              onChange: clearServerAuthErrorHandler,
             })}
           />
         </div>
 
-        {authError && (
-          <p className={styles.error} role="alert">
-            {authError}
+        <div className={styles['forgot-wrapper']}>
+          <Link href="/forgot-password" className={styles['forgot-link']}>
+            Forgot Password
+          </Link>
+        </div>
+
+        {serverError && (
+          <p className={styles['server-error']} role="alert">
+            {serverError}
           </p>
         )}
 
-        <Button type="submit" fullWidth disabled={isPending}>
+        <Button
+          type="submit"
+          fullWidth
+          disabled={isSubmitDisabled}
+          className={styles['submit-button']}
+        >
           Sign In
         </Button>
       </form>
+
+      <div className={styles.footer}>
+        <Typography as="p" className={styles['footer-text']}>
+          Don&apos;t have an account?
+        </Typography>
+
+        <Link href="/sign-up" className={styles['sign-up-link']}>
+          Sign Up
+        </Link>
+      </div>
     </section>
   );
 }
