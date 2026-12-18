@@ -502,3 +502,10 @@ Radix UI Primitives are planned for the separate UI Kit, which will develop in p
 | Radix UI Primitives | [Radix Primitives Docs](https://www.radix-ui.com/primitives/docs/overview/introduction) |
 | Storybook           | [Storybook Docs](https://storybook.js.org/docs)                                         |
 | TanStack Query      | [TanStack Query Docs](https://tanstack.com/query/latest/docs/framework/react/overview)  |
+
+## Environment Variables
+
+Create a `.env.local` file in the project root based on `.env.example`.
+
+Update `NEXT_PUBLIC_API_URL` if needed.
+The current API Gateway URL is a placeholder.
