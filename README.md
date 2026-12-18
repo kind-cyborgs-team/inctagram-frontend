@@ -507,5 +507,5 @@ Radix UI Primitives are planned for the separate UI Kit, which will develop in p
 
 Create a `.env.local` file in the project root based on `.env.example`.
 
-Update `NEXT_PUBLIC_API_URL` if needed.
+Update `NEXT_PUBLIC_API_URL` to point to the API Gateway URL accessible from the user's browser.
 The current API Gateway URL is a placeholder.

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { QueryProvider } from '@/app/_providers/QueryProvider';
+import { QueryProvider } from '@/app/_providers';
 import './globals.css';
 
 const geistSans = Geist({
