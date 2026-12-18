@@ -2,3 +2,6 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: false
+
+overrides:
+  '@typescript-eslint/typescript-estree@8.74.0>minimatch': 11.0.10
