@@ -15,6 +15,7 @@ spec:
       labels:
         project: PROJECT
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: PROJECT
           image: REGISTRY_HOSTNAME/PROJECT:TAG_VERSION
@@ -23,6 +24,13 @@ spec:
             allowPrivilegeEscalation: false
             runAsNonRoot: true
             runAsUser: 1000
+          resources:
+            requests:
+              cpu: '100m'
+              memory: '256Mi'
+              ephemeral-storage: '256Mi'
+            limits:
+              memory: '512Mi'
           ports:
             - name: http
               containerPort: PORT_CONTAINER

@@ -2,7 +2,7 @@ FROM node:24.23.0-bookworm-slim AS dependencies
 WORKDIR /app
 
 RUN test "$(node --version)" = "v24.23.0" \
-    && npm install --global pnpm@11.23.0 \
+  && npm install --global --ignore-scripts pnpm@11.23.0 \
     && test "$(pnpm --version)" = "11.23.0"
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
