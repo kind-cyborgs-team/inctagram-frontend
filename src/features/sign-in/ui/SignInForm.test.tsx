@@ -49,7 +49,12 @@ describe('SignInForm', () => {
 
     expect(submitButton).toBeDisabled();
 
+    await user.type(passwordInput, 'Secret123!');
     await user.type(emailInput, 'invalid-email');
+
+    expect(submitButton).toBeDisabled();
+    expect(screen.queryByText('The email must match the format example@example.com')).toBeNull();
+
     await user.click(passwordInput);
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
@@ -122,5 +127,22 @@ describe('SignInForm', () => {
     );
     expect(passwordInput).toHaveAttribute('aria-invalid', 'true');
     expect(pushMock).not.toHaveBeenCalled();
+  });
+
+  it('does not redirect when a successful response has no access token', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(baseApi, 'post').mockResolvedValueOnce({ data: {} });
+
+    renderSignInForm();
+
+    await user.type(screen.getByLabelText('Email'), 'user@example.com');
+    await user.type(screen.getByLabelText('Password'), 'Secret123!');
+    await user.click(screen.getByRole('button', { name: 'Sign In' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Unable to sign in. Please try again.',
+    );
+    expect(pushMock).not.toHaveBeenCalled();
+    expect(localStorage.getItem('accessToken')).toBeNull();
   });
 });

@@ -1,7 +1,23 @@
 .page {
+  --color-text-primary: var(--color-light-100);
+  --color-text-secondary: var(--color-light-900);
+  --color-accent: var(--color-accent-500);
+  --color-accent-hover: var(--color-accent-300);
+  --color-accent-active: var(--color-accent-500);
+  --color-danger-500: var(--color-danger-300);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100vh - 60px);
+  min-height: 100vh;
   padding: 24px 16px;
+  color: var(--color-light-100);
+  background-color: var(--color-dark-700);
+}
+
+@media (max-width: 576px) {
+  .page {
+    align-items: flex-start;
+    padding: 17px 15px 36px;
+  }
 }

@@ -4,5 +4,5 @@ export type SignInRequest = {
 };
 
 export type SignInResponse = {
-  accessToken?: string;
+  accessToken: string;
 };

@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useSignInMutation } from '../api/signInApi';
 import type { SignInRequest } from './signIn.types';
+import { EMAIL_PATTERN } from './signInValidation';
 
 const INVALID_CREDENTIALS_MESSAGE = 'The email or password are incorrect';
 const GENERIC_ERROR_MESSAGE = 'Unable to sign in. Please try again.';
@@ -48,7 +49,12 @@ export function useSignInForm() {
     try {
       const response = await signIn(values);
 
-      if (response?.accessToken && typeof window !== 'undefined') {
+      if (!response?.accessToken) {
+        setServerError(GENERIC_ERROR_MESSAGE);
+        return;
+      }
+
+      if (typeof window !== 'undefined') {
         localStorage.setItem('accessToken', response.accessToken);
       }
 
@@ -69,7 +75,8 @@ export function useSignInForm() {
   const emailValue = watchedValues.email ?? '';
   const passwordValue = watchedValues.password ?? '';
   const hasErrors = Object.keys(errors).length > 0;
-  const isSubmitDisabled = isPending || !emailValue.trim() || !passwordValue.trim() || hasErrors;
+  const isSubmitDisabled =
+    isPending || !EMAIL_PATTERN.test(emailValue) || !passwordValue.trim() || hasErrors;
 
   return {
     register,

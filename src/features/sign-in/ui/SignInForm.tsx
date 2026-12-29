@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Typography } from '@/shared/ui/typography';
 import { useSignInForm } from '../model/useSignInForm';
+import { EMAIL_PATTERN } from '../model/signInValidation';
 import { GitHubIcon, GoogleIcon } from './OAuthIcons';
 import styles from './SignInForm.module.css';
 
@@ -47,7 +48,7 @@ export function SignInForm() {
             {...register('email', {
               required: 'Email is required',
               pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                value: EMAIL_PATTERN,
                 message: 'The email must match the format example@example.com',
               },
               onChange: clearServerAuthErrorHandler,
